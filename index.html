@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forbidden FXDZ Barbershop — Northolt, London</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0A0A0A;
+      --off-white: #F0EDE6;
+      --gold:    #C8A96E;
+      --gold-dim: #8a7149;
+      --red:     #8B1A1A;
+      --mid:     #1A1A1A;
+      --muted:   #444444;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--off-white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      background: linear-gradient(to bottom, rgba(10,10,10,.95) 0%, transparent 100%);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: .12em;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--off-white);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      opacity: .75;
+      transition: opacity .2s, color .2s;
+    }
+
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    .nav-book {
+      background: var(--gold);
+      color: var(--black) !important;
+      opacity: 1 !important;
+      padding: 10px 22px;
+      border-radius: 2px;
+      font-weight: 700 !important;
+    }
+
+    .nav-book:hover { background: var(--off-white) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 48px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 65% 40%, rgba(200,169,110,.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 20% 80%, rgba(139,26,26,.12) 0%, transparent 60%),
+        var(--black);
+    }
+
+    /* Decorative large X */
+    .hero-x {
+      position: absolute;
+      top: 50%;
+      right: -60px;
+      transform: translateY(-52%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(300px, 40vw, 600px);
+      line-height: 1;
+      color: rgba(200,169,110,.045);
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -.02em;
+    }
+
+    .hero-eyebrow {
+      position: relative;
+      font-size: 12px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      position: relative;
+      font-family: 'Bebas Neue', sans-serif;
+      line-height: .9;
+      letter-spacing: .01em;
+    }
+
+    .hero-title .forbidden {
+      display: block;
+      font-size: clamp(80px, 14vw, 220px);
+      color: var(--off-white);
+    }
+
+    .hero-title .fxdz {
+      display: block;
+      font-size: clamp(100px, 18vw, 290px);
+      color: var(--gold);
+      letter-spacing: -.01em;
+    }
+
+    .hero-sub {
+      position: relative;
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .hero-sub p {
+      font-size: 15px;
+      color: rgba(240,237,230,.55);
+      max-width: 340px;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--gold);
+      color: var(--black);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 16px 32px;
+      border-radius: 2px;
+      transition: background .2s, transform .15s;
+      white-space: nowrap;
+    }
+
+    .hero-cta:hover { background: var(--off-white); transform: translateY(-2px); }
+
+    .hero-cta svg { width: 16px; height: 16px; }
+
+    .hero-rating {
+      position: absolute;
+      bottom: 72px;
+      right: 48px;
+      text-align: right;
+    }
+
+    .hero-rating .stars {
+      color: var(--gold);
+      font-size: 18px;
+      letter-spacing: 2px;
+    }
+
+    .hero-rating .score {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      color: var(--off-white);
+      line-height: 1;
+    }
+
+    .hero-rating .label {
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--gold);
+      overflow: hidden;
+      padding: 14px 0;
+    }
+
+    .ticker-inner {
+      display: flex;
+      animation: ticker 28s linear infinite;
+      width: max-content;
+    }
+
+    .ticker-inner span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 15px;
+      letter-spacing: .14em;
+      color: var(--black);
+      padding: 0 32px;
+      white-space: nowrap;
+    }
+
+    .ticker-inner span::after {
+      content: '✦';
+      margin-left: 32px;
+      opacity: .5;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 96px 48px; }
+
+    .section-eyebrow {
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 7vw, 96px);
+      line-height: .92;
+      letter-spacing: .01em;
+      color: var(--off-white);
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--mid); }
+
+    .services-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 64px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .services-header p {
+      max-width: 320px;
+      font-size: 15px;
+      color: rgba(240,237,230,.5);
+      font-weight: 300;
+      line-height: 1.75;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2px;
+    }
+
+    .service-card {
+      background: var(--black);
+      padding: 40px 36px;
+      border-top: 2px solid var(--gold);
+      transition: background .2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(200,169,110,.06) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .service-card:hover { background: #111; }
+    .service-card:hover::after { opacity: 1; }
+
+    .service-icon {
+      font-size: 28px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .service-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: .04em;
+      color: var(--off-white);
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      font-size: 13px;
+      color: rgba(240,237,230,.45);
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .service-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      color: var(--gold);
+      letter-spacing: .02em;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-block {
+      background: var(--mid);
+      aspect-ratio: 3/4;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .about-block-inner {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(60px, 8vw, 120px);
+      color: rgba(200,169,110,.15);
+      line-height: 1;
+      text-align: center;
+      letter-spacing: -.01em;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      background: var(--gold);
+      color: var(--black);
+      padding: 24px;
+      border-radius: 2px;
+      text-align: center;
+    }
+
+    .about-badge .num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      line-height: 1;
+      display: block;
+    }
+
+    .about-badge .num-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .about-content { }
+
+    .about-content p {
+      font-size: 16px;
+      color: rgba(240,237,230,.6);
+      font-weight: 300;
+      line-height: 1.85;
+      margin-top: 28px;
+    }
+
+    .about-content p + p { margin-top: 16px; }
+
+    .about-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 48px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(240,237,230,.1);
+    }
+
+    .about-stat .num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      color: var(--gold);
+      line-height: 1;
+      display: block;
+    }
+
+    .about-stat .label {
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* ── REVIEWS ── */
+    #reviews { background: var(--mid); }
+
+    .reviews-header {
+      margin-bottom: 56px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .review-card {
+      background: var(--black);
+      padding: 36px 32px;
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .review-stars {
+      color: var(--gold);
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .review-text {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(240,237,230,.7);
+      font-style: italic;
+    }
+
+    .review-text::before { content: '\201C'; }
+    .review-text::after  { content: '\201D'; }
+
+    .review-author {
+      margin-top: 24px;
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      font-weight: 500;
+    }
+
+    .review-source {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: .08em;
+      margin-top: 4px;
+    }
+
+    .reviews-summary {
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .reviews-summary .big {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 72px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .reviews-summary .detail {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .reviews-summary .detail strong {
+      display: block;
+      color: var(--off-white);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    /* ── BOOK ── */
+    #book {
+      text-align: center;
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #book::before {
+      content: 'BOOK';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(120px, 25vw, 320px);
+      color: rgba(200,169,110,.035);
+      pointer-events: none;
+      white-space: nowrap;
+      letter-spacing: -.02em;
+    }
+
+    #book .section-title { margin-bottom: 20px; }
+
+    #book p {
+      font-size: 15px;
+      color: rgba(240,237,230,.45);
+      max-width: 400px;
+      margin: 0 auto 48px;
+      font-weight: 300;
+    }
+
+    .book-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: var(--black);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 18px 40px;
+      border-radius: 2px;
+      transition: background .2s, transform .15s;
+    }
+
+    .btn-primary:hover { background: var(--off-white); transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(200,169,110,.4);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 18px 40px;
+      border-radius: 2px;
+      transition: border-color .2s, color .2s, transform .15s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--off-white);
+      transform: translateY(-2px);
+    }
+
+    /* ── INFO STRIP ── */
+    .info-strip {
+      background: var(--mid);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0;
+    }
+
+    .info-item {
+      padding: 40px 36px;
+      border-right: 1px solid rgba(240,237,230,.06);
+    }
+
+    .info-item:last-child { border-right: none; }
+
+    .info-label {
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .info-value {
+      font-size: 15px;
+      color: rgba(240,237,230,.7);
+      font-weight: 300;
+      line-height: 1.65;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050505;
+      padding: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      border-top: 1px solid rgba(200,169,110,.15);
+    }
+
+    .footer-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: .08em;
+    }
+
+    .footer-brand span { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: .06em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 0 24px 64px; }
+      .hero-x { right: -120px; }
+      .hero-rating { right: 24px; bottom: 64px; }
+      section { padding: 72px 24px; }
+      #about { grid-template-columns: 1fr; gap: 48px; }
+      .about-badge { right: 16px; }
+      footer { padding: 32px 24px; }
+      .info-item { border-right: none; border-bottom: 1px solid rgba(240,237,230,.06); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-inner { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">FXDZ</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="https://booksy.com/en-gb/rwg/156145_forbidden-fxdz-barbershop-bxrber-ali_barber_372899_ealing" target="_blank" class="nav-book">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-x" aria-hidden="true">X</div>
+
+    <p class="hero-eyebrow">Northolt · London · Est.</p>
+    <h1 class="hero-title">
+      <span class="forbidden">Forbidden</span>
+      <span class="fxdz">FXDZ</span>
+    </h1>
+    <div class="hero-sub">
+      <p>Precision cuts, clean fades, and an atmosphere that hits different. Your next look is waiting.</p>
+      <a href="https://booksy.com/en-gb/rwg/156145_forbidden-fxdz-barbershop-bxrber-ali_barber_372899_ealing" target="_blank" class="hero-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Book a Session
+      </a>
+    </div>
+
+    <div class="hero-rating">
+      <div class="stars">★★★★★</div>
+      <div class="score">4.8</div>
+      <div class="label">94 Google Reviews</div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-inner">
+      <span>Clean Cuts</span><span>Sharp Fades</span><span>Fresh Lineups</span><span>Beard Work</span><span>Good Vibes</span><span>Northolt London</span><span>Forbidden FXDZ</span>
+      <span>Clean Cuts</span><span>Sharp Fades</span><span>Fresh Lineups</span><span>Beard Work</span><span>Good Vibes</span><span>Northolt London</span><span>Forbidden FXDZ</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-header">
+      <div>
+        <p class="section-eyebrow">What We Do</p>
+        <h2 class="section-title">The<br>Menu</h2>
+      </div>
+      <p>Every service is handled with attention and care. No shortcuts, no rushing — just quality work from barbers who know their craft.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">✂️</span>
+        <div class="service-name">Haircut</div>
+        <p class="service-desc">Classic or contemporary — we shape and style to suit your face and personality.</p>
+        <div class="service-price">From £20</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">〰️</span>
+        <div class="service-name">Fade</div>
+        <p class="service-desc">Skin fade, low fade, mid or high — seamless blending is our signature.</p>
+        <div class="service-price">From £22</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">📐</span>
+        <div class="service-name">Lineup</div>
+        <p class="service-desc">Crisp edges that frame your face. Adds that clean, polished finish to any cut.</p>
+        <div class="service-price">From £10</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🪒</span>
+        <div class="service-name">Beard Trim</div>
+        <p class="service-desc">Shape, define, and clean up. From stubble to full beard, we'll keep it tidy.</p>
+        <div class="service-price">From £12</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">⭐</span>
+        <div class="service-name">Full Package</div>
+        <p class="service-desc">Cut, fade, lineup, and beard — the complete treatment for a completely fresh look.</p>
+        <div class="service-price">From £35</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">👦</span>
+        <div class="service-name">Junior Cut</div>
+        <p class="service-desc">For the young ones. Patient, careful service so they leave looking sharp and feeling good.</p>
+        <div class="service-price">From £15</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-visual">
+      <div class="about-block">
+        <div class="about-block-inner">FXDZ<br>BBSP</div>
+      </div>
+      <div class="about-badge">
+        <span class="num">4.8★</span>
+        <span class="num-label">Google Rating</span>
+      </div>
+    </div>
+    <div class="about-content">
+      <p class="section-eyebrow">The Shop</p>
+      <h2 class="section-title">More Than<br>a Haircut</h2>
+      <p>Forbidden FXDZ isn't just a barbershop — it's a space where the vibe is right, the barbers are skilled, and everyone walks out feeling themselves.</p>
+      <p>Based in Northolt, we've built a reputation on consistency, cleanliness, and customer service that actually means something. From your first visit to your fiftieth, the standard doesn't drop.</p>
+      <div class="about-stats">
+        <div class="about-stat">
+          <span class="num">94+</span>
+          <span class="label">Google Reviews</span>
+        </div>
+        <div class="about-stat">
+          <span class="num">242+</span>
+          <span class="label">Booksy Reviews</span>
+        </div>
+        <div class="about-stat">
+          <span class="num">5★</span>
+          <span class="label">Booksy Rating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="reviews-header">
+      <p class="section-eyebrow">Word on the Street</p>
+      <h2 class="section-title">What They<br>Say</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Good place very nice atmosphere — keep up the good work guys and customer service.</p>
+        <div class="review-author">Google Reviewer</div>
+        <div class="review-source">via Google</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Great staff, clean environment and amazing service.</p>
+        <div class="review-author">Google Reviewer</div>
+        <div class="review-source">via Google</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Always a good vibe here — the customer service and trims never disappoint.</p>
+        <div class="review-author">Google Reviewer</div>
+        <div class="review-source">via Google</div>
+      </div>
+    </div>
+    <div class="reviews-summary">
+      <div class="big">4.8</div>
+      <div class="detail">
+        <strong>★★★★★ 94 Google Reviews</strong>
+        Also rated 5/5 on Booksy<br>across 242+ reviews
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK CTA -->
+  <section id="book">
+    <p class="section-eyebrow" style="justify-content:center;">Ready?</p>
+    <h2 class="section-title">Get in the Chair</h2>
+    <p>Book your slot online via Booksy or give us a call — walk-ins welcome when we have space.</p>
+    <div class="book-actions">
+      <a href="https://booksy.com/en-gb/rwg/156145_forbidden-fxdz-barbershop-bxrber-ali_barber_372899_ealing" target="_blank" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Book on Booksy
+      </a>
+      <a href="tel:02080620081" class="btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3-8.63A2 2 0 0 1 3.68 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91A16 16 0 0 0 14.09 15.91l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        020 8062 0081
+      </a>
+    </div>
+  </section>
+
+  <!-- INFO STRIP -->
+  <div class="info-strip">
+    <div class="info-item">
+      <div class="info-label">Address</div>
+      <div class="info-value">7a Higham Mews<br>Northolt, UB5 6FP<br>London</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Opening Hours</div>
+      <div class="info-value">
+        Mon–Tue: Closed<br>
+        Wed–Fri: 10am – 7pm<br>
+        Sat–Sun: 10am – 6pm
+      </div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Phone</div>
+      <div class="info-value"><a href="tel:02080620081" style="color:inherit;text-decoration:none;">020 8062 0081</a></div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Book Online</div>
+      <div class="info-value"><a href="https://booksy.com/en-gb/rwg/156145_forbidden-fxdz-barbershop-bxrber-ali_barber_372899_ealing" target="_blank" style="color:var(--gold);text-decoration:none;">Booksy ↗</a></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">Forbidden <span>FXDZ</span></div>
+    <div class="footer-copy">© 2025 Forbidden FXDZ Barbershop · Northolt, London</div>
+  </footer>
+
+</body>
+</html>
